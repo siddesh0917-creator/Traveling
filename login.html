@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Login | Travelove</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+          integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+          crossorigin="anonymous"
+          referrerpolicy="no-referrer">
+</head>
+
+<body class="auth-page">
+
+    <!-- ================= HEADER ================= -->
+    <header class="auth-header">
+        <div class="auth-header-inner">
+            <a href="index.html" class="logo-link" aria-label="Travelove Home">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fa-solid fa-mountain-sun" aria-hidden="true"></i>
+                    </div>
+                    <span>Travelove</span>
+                </div>
+            </a>
+
+            <a href="index.html" class="auth-back-link">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                Back to Homepage
+            </a>
+        </div>
+    </header>
+
+    <!-- ================= MAIN ================= -->
+    <main class="auth-main">
+        <div class="auth-shell">
+
+            <!-- Brand Visual Column -->
+            <aside class="auth-visual" aria-label="Travelove member benefits">
+                <div>
+                    <div class="auth-visual-badge">
+                        <i class="fa-solid fa-compass" aria-hidden="true"></i>
+                        Travelove Member Portal
+                    </div>
+                    <h2>Welcome back to your next adventure</h2>
+                    <p>
+                        Sign in to manage your saved destinations, track travel booking requests, and view personalised updates from our specialists.
+                    </p>
+                    <ul class="auth-perks">
+                        <li>
+                            <i class="fa-solid fa-heart" aria-hidden="true"></i>
+                            Access saved destinations and curated packages
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
+                            Track booking requests and trip history in real time
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-headset" aria-hidden="true"></i>
+                            Review enquiries and direct responses from our team
+                        </li>
+                    </ul>
+                </div>
+                <div class="auth-visual-footer">
+                    Safe &amp; secure authentication powered by Supabase Auth.
+                </div>
+            </aside>
+
+            <!-- Form Panel -->
+            <section class="auth-form-panel">
+
+                <!-- Config Notice (shown only when Supabase keys are placeholders) -->
+                <div id="config-warning" class="hidden" aria-live="polite"></div>
+
+                <!-- Standard Login View -->
+                <div id="login-view">
+                    <p class="auth-eyebrow">Customer Account</p>
+                    <h1 class="auth-title">Sign in to Travelove</h1>
+                    <p class="auth-subtitle">
+                        Enter your email and password to access your customer dashboard.
+                    </p>
+
+                    <div id="login-alert" class="hidden" aria-live="polite"></div>
+
+                    <form id="login-form" novalidate>
+                        <div class="form-group">
+                            <label for="login-email" class="form-label">
+                                Email Address <span class="required" aria-hidden="true">*</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <i class="fa-regular fa-envelope input-icon" aria-hidden="true"></i>
+                                <input
+                                    type="email"
+                                    id="login-email"
+                                    name="email"
+                                    class="form-input has-icon"
+                                    placeholder="you@example.com"
+                                    autocomplete="email"
+                                    required
+                                >
+                            </div>
+                            <span id="login-email-error" class="field-error" role="alert"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="login-password" class="form-label">
+                                Password <span class="required" aria-hidden="true">*</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-lock input-icon" aria-hidden="true"></i>
+                                <input
+                                    type="password"
+                                    id="login-password"
+                                    name="password"
+                                    class="form-input has-icon has-toggle"
+                                    placeholder="Enter your password"
+                                    autocomplete="current-password"
+                                    required
+                                >
+                                <button
+                                    type="button"
+                                    class="password-toggle"
+                                    data-toggle-password="login-password"
+                                    aria-label="Show password"
+                                    aria-pressed="false"
+                                >
+                                    <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                            <span id="login-password-error" class="field-error" role="alert"></span>
+                        </div>
+
+                        <div class="auth-row-between">
+                            <label class="checkbox-row">
+                                <input type="checkbox" id="remember-me" name="rememberMe" checked>
+                                <span>Remember me</span>
+                            </label>
+
+                            <button type="button" id="open-forgot-btn" class="link-btn">
+                                Forgot password?
+                            </button>
+                        </div>
+
+                        <button type="submit" id="login-submit-btn" class="btn btn-primary btn-lg btn-block">
+                            <span>Sign In</span>
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </button>
+                    </form>
+
+                    <!-- Resend Verification Helper (revealed when unverified account signs in) -->
+                    <div id="resend-verification-box" class="hidden mt-16">
+                        <button type="button" id="resend-verification-btn" class="btn btn-secondary btn-block">
+                            <i class="fa-regular fa-paper-plane" aria-hidden="true"></i>
+                            <span>Resend Verification Email</span>
+                        </button>
+                    </div>
+
+                    <div class="auth-switch">
+                        Don't have a Travelove account yet?
+                        <a href="register.html" class="inline-link">Create an account</a>
+                    </div>
+                </div>
+
+                <!-- Forgot Password View -->
+                <div id="forgot-view" class="hidden">
+                    <p class="auth-eyebrow">Password Recovery</p>
+                    <h1 class="auth-title">Reset your password</h1>
+                    <p class="auth-subtitle">
+                        Enter the email address associated with your account and we will send you a password reset link.
+                    </p>
+
+                    <div id="forgot-alert" class="hidden" aria-live="polite"></div>
+
+                    <form id="forgot-form" novalidate>
+                        <div class="form-group">
+                            <label for="forgot-email" class="form-label">
+                                Email Address <span class="required" aria-hidden="true">*</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <i class="fa-regular fa-envelope input-icon" aria-hidden="true"></i>
+                                <input
+                                    type="email"
+                                    id="forgot-email"
+                                    name="email"
+                                    class="form-input has-icon"
+                                    placeholder="you@example.com"
+                                    autocomplete="email"
+                                    required
+                                >
+                            </div>
+                            <span id="forgot-email-error" class="field-error" role="alert"></span>
+                        </div>
+
+                        <button type="submit" id="forgot-submit-btn" class="btn btn-primary btn-lg btn-block">
+                            <i class="fa-regular fa-paper-plane" aria-hidden="true"></i>
+                            <span>Send Reset Link</span>
+                        </button>
+                    </form>
+
+                    <div class="auth-switch">
+                        Remembered your password?
+                        <button type="button" id="back-to-login-btn" class="link-btn">Back to Sign In</button>
+                    </div>
+                </div>
+
+                <!-- Set New Password View (after clicking email reset link) -->
+                <div id="recovery-view" class="hidden">
+                    <p class="auth-eyebrow">Security Update</p>
+                    <h1 class="auth-title">Create a new password</h1>
+                    <p class="auth-subtitle">
+                        Choose a strong password to complete resetting your Travelove account.
+                    </p>
+
+                    <div id="recovery-alert" class="hidden" aria-live="polite"></div>
+
+                    <form id="recovery-form" novalidate>
+                        <div class="form-group">
+                            <label for="recovery-password" class="form-label">
+                                New Password <span class="required" aria-hidden="true">*</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-lock input-icon" aria-hidden="true"></i>
+                                <input
+                                    type="password"
+                                    id="recovery-password"
+                                    name="password"
+                                    class="form-input has-icon has-toggle"
+                                    placeholder="At least 8 characters"
+                                    autocomplete="new-password"
+                                    required
+                                >
+                                <button
+                                    type="button"
+                                    class="password-toggle"
+                                    data-toggle-password="recovery-password"
+                                    aria-label="Show password"
+                                    aria-pressed="false"
+                                >
+                                    <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                            <span id="recovery-password-error" class="field-error" role="alert"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="recovery-confirm" class="form-label">
+                                Confirm New Password <span class="required" aria-hidden="true">*</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-lock input-icon" aria-hidden="true"></i>
+                                <input
+                                    type="password"
+                                    id="recovery-confirm"
+                                    name="confirmPassword"
+                                    class="form-input has-icon has-toggle"
+                                    placeholder="Re-enter your new password"
+                                    autocomplete="new-password"
+                                    required
+                                >
+                                <button
+                                    type="button"
+                                    class="password-toggle"
+                                    data-toggle-password="recovery-confirm"
+                                    aria-label="Show password"
+                                    aria-pressed="false"
+                                >
+                                    <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                            <span id="recovery-confirm-error" class="field-error" role="alert"></span>
+                        </div>
+
+                        <button type="submit" id="recovery-submit-btn" class="btn btn-primary btn-lg btn-block">
+                            <i class="fa-solid fa-check" aria-hidden="true"></i>
+                            <span>Update Password</span>
+                        </button>
+                    </form>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="auth-footer">
+        &copy; 2026 Travelove. All rights reserved. &middot; <a href="index.html">Explore Destinations</a>
+    </footer>
+
+    <script type="module" src="js/login.js"></script>
+</body>
+
+</html>

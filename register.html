@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | Travelove</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+          integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+          crossorigin="anonymous"
+          referrerpolicy="no-referrer">
+</head>
+
+<body class="auth-page">
+
+    <!-- ================= HEADER ================= -->
+    <header class="auth-header">
+        <div class="auth-header-inner">
+            <a href="index.html" class="logo-link" aria-label="Travelove Home">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fa-solid fa-mountain-sun" aria-hidden="true"></i>
+                    </div>
+                    <span>Travelove</span>
+                </div>
+            </a>
+
+            <a href="index.html" class="auth-back-link">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                Back to Homepage
+            </a>
+        </div>
+    </header>
+
+    <!-- ================= MAIN ================= -->
+    <main class="auth-main">
+        <div class="auth-shell">
+
+            <!-- Brand Visual Column -->
+            <aside class="auth-visual auth-visual-register" aria-label="Why join Travelove">
+                <div>
+                    <div class="auth-visual-badge">
+                        <i class="fa-solid fa-globe" aria-hidden="true"></i>
+                        Join Travelove Free
+                    </div>
+                    <h2>Plan smarter, travel better</h2>
+                    <p>
+                        Create your personal Travelove customer account to save favourite destinations, compare packages, and request customised bookings effortlessly.
+                    </p>
+                    <ul class="auth-perks">
+                        <li>
+                            <i class="fa-solid fa-bookmark" aria-hidden="true"></i>
+                            Save destinations &amp; packages to your wishlist
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-plane-departure" aria-hidden="true"></i>
+                            Submit and manage booking requests online
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                            Protected accounts with email verification
+                        </li>
+                    </ul>
+                </div>
+                <div class="auth-visual-footer">
+                    New accounts always start with standard customer permissions.
+                </div>
+            </aside>
+
+            <!-- Registration Form Panel -->
+            <section class="auth-form-panel">
+
+                <div id="config-warning" class="hidden" aria-live="polite"></div>
+
+                <!-- Registration Form View -->
+                <div id="register-view">
+                    <p class="auth-eyebrow">Get Started</p>
+                    <h1 class="auth-title">Create your account</h1>
+                    <p class="auth-subtitle">
+                        Fill in your details below to register as a Travelove customer.
+                    </p>
+
+                    <div id="register-alert" class="hidden" aria-live="polite"></div>
+
+                    <form id="register-form" novalidate>
+                        <div class="form-group">
+                            <label for="reg-name" class="form-label">
+                                Full Name <span class="required" aria-hidden="true">*</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <i class="fa-regular fa-user input-icon" aria-hidden="true"></i>
+                                <input
+                                    type="text"
+                                    id="reg-name"
+                                    name="fullName"
+                                    class="form-input has-icon"
+                                    placeholder="e.g. Siddesh Patel"
+                                    autocomplete="name"
+                                    required
+                                >
+                            </div>
+                            <span id="reg-name-error" class="field-error" role="alert"></span>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="reg-email" class="form-label">
+                                    Email Address <span class="required" aria-hidden="true">*</span>
+                                </label>
+                                <div class="input-wrapper">
+                                    <i class="fa-regular fa-envelope input-icon" aria-hidden="true"></i>
+                                    <input
+                                        type="email"
+                                        id="reg-email"
+                                        name="email"
+                                        class="form-input has-icon"
+                                        placeholder="you@example.com"
+                                        autocomplete="email"
+                                        required
+                                    >
+                                </div>
+                                <span id="reg-email-error" class="field-error" role="alert"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="reg-phone" class="form-label">
+                                    Mobile Number <span class="required" aria-hidden="true">*</span>
+                                </label>
+                                <div class="input-wrapper">
+                                    <i class="fa-solid fa-phone input-icon" aria-hidden="true"></i>
+                                    <input
+                                        type="tel"
+                                        id="reg-phone"
+                                        name="phone"
+                                        class="form-input has-icon"
+                                        placeholder="+1 555 010 9988"
+                                        autocomplete="tel"
+                                        required
+                                    >
+                                </div>
+                                <span id="reg-phone-error" class="field-error" role="alert"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group mt-16">
+                            <label for="reg-password" class="form-label">
+                                Password <span class="required" aria-hidden="true">*</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-lock input-icon" aria-hidden="true"></i>
+                                <input
+                                    type="password"
+                                    id="reg-password"
+                                    name="password"
+                                    class="form-input has-icon has-toggle"
+                                    placeholder="Minimum 8 characters"
+                                    autocomplete="new-password"
+                                    required
+                                >
+                                <button
+                                    type="button"
+                                    class="password-toggle"
+                                    data-toggle-password="reg-password"
+                                    aria-label="Show password"
+                                    aria-pressed="false"
+                                >
+                                    <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                            <div class="strength-meter" id="strength-meter" aria-live="polite">
+                                <div class="strength-bars">
+                                    <div class="strength-bar"></div>
+                                    <div class="strength-bar"></div>
+                                    <div class="strength-bar"></div>
+                                    <div class="strength-bar"></div>
+                                </div>
+                                <span class="strength-label" id="strength-label">Use 8+ chars with uppercase, lowercase, and numbers.</span>
+                            </div>
+                            <span id="reg-password-error" class="field-error" role="alert"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reg-confirm" class="form-label">
+                                Confirm Password <span class="required" aria-hidden="true">*</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-lock input-icon" aria-hidden="true"></i>
+                                <input
+                                    type="password"
+                                    id="reg-confirm"
+                                    name="confirmPassword"
+                                    class="form-input has-icon has-toggle"
+                                    placeholder="Re-enter your password"
+                                    autocomplete="new-password"
+                                    required
+                                >
+                                <button
+                                    type="button"
+                                    class="password-toggle"
+                                    data-toggle-password="reg-confirm"
+                                    aria-label="Show password"
+                                    aria-pressed="false"
+                                >
+                                    <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                            <span id="reg-confirm-error" class="field-error" role="alert"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="checkbox-row">
+                                <input type="checkbox" id="reg-terms" name="acceptTerms" required>
+                                <span>
+                                    I agree to the
+                                    <button type="button" class="link-btn" data-open-policy="terms">Terms &amp; Conditions</button>
+                                    <span class="required" aria-hidden="true">*</span>
+                                </span>
+                            </label>
+                            <span id="reg-terms-error" class="field-error" role="alert"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="checkbox-row">
+                                <input type="checkbox" id="reg-privacy" name="acceptPrivacy" required>
+                                <span>
+                                    I have read and accept the
+                                    <button type="button" class="link-btn" data-open-policy="privacy">Privacy Policy</button>
+                                    <span class="required" aria-hidden="true">*</span>
+                                </span>
+                            </label>
+                            <span id="reg-privacy-error" class="field-error" role="alert"></span>
+                        </div>
+
+                        <button type="submit" id="register-submit-btn" class="btn btn-primary btn-lg btn-block">
+                            <span>Create Account</span>
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </button>
+                    </form>
+
+                    <div class="auth-switch">
+                        Already have an account?
+                        <a href="login.html" class="inline-link">Sign in</a>
+                    </div>
+                </div>
+
+                <!-- Verification Sent Success View -->
+                <div id="register-success-view" class="hidden">
+                    <div class="verification-card">
+                        <div class="verification-icon success">
+                            <i class="fa-regular fa-envelope-open" aria-hidden="true"></i>
+                        </div>
+                        <h1 class="auth-title">Verify your email address</h1>
+                        <p class="auth-subtitle" id="verification-message">
+                            We have sent a verification link to your email address. Please open the email and click the link to activate your Travelove account.
+                        </p>
+                        <div id="success-alert" class="hidden" aria-live="polite"></div>
+                        <div class="mt-24" style="display:flex; flex-direction:column; gap:10px;">
+                            <a href="login.html" class="btn btn-primary btn-lg btn-block">
+                                Go to Sign In
+                                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                            </a>
+                            <button type="button" id="resend-signup-btn" class="btn btn-outline btn-block">
+                                <i class="fa-regular fa-paper-plane" aria-hidden="true"></i>
+                                <span>Resend Verification Email</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <!-- ================= POLICY MODAL ================= -->
+    <div id="policy-modal" class="modal-backdrop hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="policy-modal-title">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h2 id="policy-modal-title" class="modal-title">Terms &amp; Conditions</h2>
+                <button type="button" class="modal-close" data-modal-close aria-label="Close modal">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="policy-modal-body"></div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-modal-close>Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="auth-footer">
+        &copy; 2026 Travelove. All rights reserved. &middot; <a href="index.html">Explore Destinations</a>
+    </footer>
+
+    <script type="module" src="js/register.js"></script>
+</body>
+
+</html>

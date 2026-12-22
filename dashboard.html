@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard | Travelove</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+          integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+          crossorigin="anonymous"
+          referrerpolicy="no-referrer">
+</head>
+
+<body class="app-body">
+
+    <!-- ================= AUTH / LOADING GATE ================= -->
+    <div id="auth-gate" class="app-gate" aria-live="polite">
+        <div class="app-gate-card" id="auth-gate-content">
+            <div class="spinner spinner-dark spinner-lg" style="margin: 0 auto 16px;"></div>
+            <h1 style="font-size:20px; margin-bottom:6px;">Loading your dashboard</h1>
+            <p class="text-muted text-small">Verifying your Travelove session securely...</p>
+        </div>
+    </div>
+
+    <!-- ================= DASHBOARD SHELL ================= -->
+    <div id="dashboard-shell" class="app-shell hidden">
+
+        <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+        <!-- SIDEBAR -->
+        <aside id="app-sidebar" class="app-sidebar" aria-label="Dashboard navigation">
+            <div class="sidebar-brand">
+                <div>
+                    <a href="index.html" class="logo-link" aria-label="Travelove Home">
+                        <div class="logo">
+                            <div class="logo-icon">
+                                <i class="fa-solid fa-mountain-sun" aria-hidden="true"></i>
+                            </div>
+                            <span>Travelove</span>
+                        </div>
+                    </a>
+                    <span class="sidebar-role-tag">Customer Portal</span>
+                </div>
+                <button type="button" id="sidebar-close" class="sidebar-close" aria-label="Close navigation menu">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="sidebar-section-label">Menu</div>
+                <button type="button" class="sidebar-link is-active" data-section="overview">
+                    <i class="fa-solid fa-house" aria-hidden="true"></i>
+                    <span>Overview</span>
+                </button>
+                <button type="button" class="sidebar-link" data-section="profile">
+                    <i class="fa-regular fa-user" aria-hidden="true"></i>
+                    <span>My Profile</span>
+                </button>
+
+                <div class="sidebar-section-label">Saved Trips</div>
+                <button type="button" class="sidebar-link" data-section="destinations">
+                    <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>
+                    <span>Saved Destinations</span>
+                    <span class="sidebar-count" id="nav-count-destinations">0</span>
+                </button>
+                <button type="button" class="sidebar-link" data-section="packages">
+                    <i class="fa-solid fa-suitcase-rolling" aria-hidden="true"></i>
+                    <span>Saved Packages</span>
+                    <span class="sidebar-count" id="nav-count-packages">0</span>
+                </button>
+
+                <div class="sidebar-section-label">Trips &amp; Support</div>
+                <button type="button" class="sidebar-link" data-section="bookings">
+                    <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
+                    <span>Booking Requests</span>
+                    <span class="sidebar-count" id="nav-count-bookings">0</span>
+                </button>
+                <button type="button" class="sidebar-link" data-section="history">
+                    <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+                    <span>Booking History</span>
+                </button>
+                <button type="button" class="sidebar-link" data-section="enquiries">
+                    <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                    <span>Enquiry History</span>
+                    <span class="sidebar-count" id="nav-count-enquiries">0</span>
+                </button>
+                <button type="button" class="sidebar-link" data-section="support">
+                    <i class="fa-solid fa-headset" aria-hidden="true"></i>
+                    <span>Support</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="user-avatar" id="sidebar-avatar">T</div>
+                    <div class="sidebar-user-info">
+                        <div class="sidebar-user-name" id="sidebar-user-name">Traveler</div>
+                        <div class="sidebar-user-email" id="sidebar-user-email">—</div>
+                    </div>
+                </div>
+                <a href="index.html" class="sidebar-link">
+                    <i class="fa-solid fa-globe" aria-hidden="true"></i>
+                    <span>Visit Website</span>
+                </a>
+                <a href="admin.html" id="sidebar-admin-link" class="sidebar-link hidden">
+                    <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                    <span>Admin Console</span>
+                </a>
+                <button type="button" id="sidebar-logout-btn" class="sidebar-link">
+                    <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+                    <span>Log Out</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- MAIN AREA -->
+        <div class="app-main">
+
+            <!-- TOP BAR -->
+            <header class="app-topbar">
+                <div class="topbar-left">
+                    <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false">
+                        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                    </button>
+                    <h1 class="topbar-title" id="topbar-title">Overview</h1>
+                </div>
+                <div class="topbar-actions">
+                    <button type="button" class="btn btn-secondary btn-sm" id="topbar-new-booking-btn">
+                        <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                        <span class="btn-label-desktop">New Booking</span>
+                    </button>
+                    <button type="button" class="btn btn-outline btn-sm" id="topbar-logout-btn">
+                        <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+                        <span class="btn-label-desktop">Log Out</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- CONTENT -->
+            <main class="app-content">
+
+                <div id="global-alert" class="hidden" aria-live="polite"></div>
+
+                <!-- ========== SECTION: OVERVIEW ========== -->
+                <section id="section-overview" class="panel-section is-active" aria-label="Dashboard overview">
+                    <div class="welcome-banner">
+                        <div>
+                            <h2 id="welcome-heading">Welcome back!</h2>
+                            <p>Manage your profile, saved travel ideas, booking requests, and support enquiries in one place.</p>
+                            <div class="welcome-meta">
+                                <span><i class="fa-regular fa-envelope" aria-hidden="true"></i> <span id="welcome-email">—</span></span>
+                                <span><i class="fa-regular fa-calendar" aria-hidden="true"></i> Member since <span id="welcome-joined">—</span></span>
+                            </div>
+                        </div>
+                        <div class="welcome-actions">
+                            <button type="button" class="btn btn-white" data-open-booking-modal>
+                                <i class="fa-solid fa-plane-departure" aria-hidden="true"></i>
+                                Request Booking
+                            </button>
+                            <button type="button" class="btn btn-ghost-white" data-open-enquiry-modal>
+                                <i class="fa-regular fa-comment-dots" aria-hidden="true"></i>
+                                Send Enquiry
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i></div>
+                            <div>
+                                <div class="stat-value" id="stat-saved-destinations">0</div>
+                                <div class="stat-label">Saved Destinations</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fa-solid fa-suitcase-rolling" aria-hidden="true"></i></div>
+                            <div>
+                                <div class="stat-value" id="stat-saved-packages">0</div>
+                                <div class="stat-label">Saved Packages</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon warning"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></div>
+                            <div>
+                                <div class="stat-value" id="stat-active-bookings">0</div>
+                                <div class="stat-label">Active Bookings</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon success"><i class="fa-regular fa-envelope" aria-hidden="true"></i></div>
+                            <div>
+                                <div class="stat-value" id="stat-total-enquiries">0</div>
+                                <div class="stat-label">Enquiries Submitted</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h3 class="card-title">Recent Booking Requests</h3>
+                                    <p class="card-subtitle">Your latest active trip requests</p>
+                                </div>
+                                <button type="button" class="btn btn-outline btn-sm" data-nav-target="bookings">View All</button>
+                            </div>
+                            <div class="card-body" id="overview-recent-bookings">
+                                <div class="loading-state"><div class="spinner spinner-dark"></div></div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h3 class="card-title">Recent Enquiries</h3>
+                                    <p class="card-subtitle">Latest questions and team replies</p>
+                                </div>
+                                <button type="button" class="btn btn-outline btn-sm" data-nav-target="enquiries">View All</button>
+                            </div>
+                            <div class="card-body" id="overview-recent-enquiries">
+                                <div class="loading-state"><div class="spinner spinner-dark"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========== SECTION: PROFILE ========== -->
+                <section id="section-profile" class="panel-section" aria-label="Customer profile">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h2 class="card-title">My Profile</h2>
+                                <p class="card-subtitle">Review and keep your contact details up to date.</p>
+                            </div>
+                            <button type="button" id="toggle-edit-profile-btn" class="btn btn-secondary btn-sm">
+                                <i class="fa-regular fa-pen-to-square" aria-hidden="true"></i>
+                                Edit Profile
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div class="profile-header-card">
+                                <div class="user-avatar lg" id="profile-avatar">T</div>
+                                <div>
+                                    <h3 id="profile-display-name" style="font-size:21px; margin-bottom:4px;">Traveler</h3>
+                                    <p id="profile-display-email" class="text-muted text-small mb-12">—</p>
+                                    <div class="status-row" id="profile-badges"></div>
+                                </div>
+                            </div>
+
+                            <div id="profile-alert" class="hidden" aria-live="polite"></div>
+
+                            <!-- Read-only View -->
+                            <div id="profile-view-grid" class="profile-info-grid">
+                                <div class="info-tile">
+                                    <div class="info-tile-label">Full Name</div>
+                                    <div class="info-tile-value" id="info-full-name">—</div>
+                                </div>
+                                <div class="info-tile">
+                                    <div class="info-tile-label">Email Address</div>
+                                    <div class="info-tile-value" id="info-email">—</div>
+                                </div>
+                                <div class="info-tile">
+                                    <div class="info-tile-label">Mobile Number</div>
+                                    <div class="info-tile-value" id="info-phone">—</div>
+                                </div>
+                                <div class="info-tile">
+                                    <div class="info-tile-label">Member Since</div>
+                                    <div class="info-tile-value" id="info-created-at">—</div>
+                                </div>
+                            </div>
+
+                            <!-- Edit Profile Form -->
+                            <form id="profile-edit-form" class="hidden" novalidate>
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label for="edit-full-name" class="form-label">Full Name <span class="required">*</span></label>
+                                        <input type="text" id="edit-full-name" class="form-input" required>
+                                        <span id="edit-full-name-error" class="field-error" role="alert"></span>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="edit-phone" class="form-label">Mobile Number</label>
+                                        <input type="tel" id="edit-phone" class="form-input" placeholder="+1 555 010 9988">
+                                        <span id="edit-phone-error" class="field-error" role="alert"></span>
+                                    </div>
+                                    <div class="form-group form-grid-full">
+                                        <label for="edit-email" class="form-label">Email Address</label>
+                                        <input type="email" id="edit-email" class="form-input" required>
+                                        <span class="field-hint">
+                                            Changing your email requires verification through a confirmation link sent to your new (and current, if enabled) email address via Supabase Auth.
+                                        </span>
+                                        <span id="edit-email-error" class="field-error" role="alert"></span>
+                                    </div>
+                                </div>
+
+                                <div class="mt-16" style="display:flex; gap:10px; flex-wrap:wrap;">
+                                    <button type="submit" id="save-profile-btn" class="btn btn-primary">
+                                        <i class="fa-solid fa-check" aria-hidden="true"></i>
+                                        <span>Save Changes</span>
+                                    </button>
+                                    <button type="button" id="cancel-edit-profile-btn" class="btn btn-outline">
+                                        Cancel
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========== SECTION: SAVED DESTINATIONS ========== -->
+                <section id="section-destinations" class="panel-section" aria-label="Saved destinations">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h2 class="card-title">Saved Travel Destinations</h2>
+                                <p class="card-subtitle">Places you have bookmarked for future trips.</p>
+                            </div>
+                            <a href="index.html#destinations" class="btn btn-secondary btn-sm">
+                                <i class="fa-solid fa-compass" aria-hidden="true"></i>
+                                Explore Destinations
+                            </a>
+                        </div>
+                        <div class="card-body">
+                            <div id="saved-destinations-container"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========== SECTION: SAVED PACKAGES ========== -->
+                <section id="section-packages" class="panel-section" aria-label="Saved travel packages">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h2 class="card-title">Saved Travel Packages</h2>
+                                <p class="card-subtitle">Curated itineraries you saved to compare or book later.</p>
+                            </div>
+                            <a href="index.html#packages" class="btn btn-secondary btn-sm">
+                                <i class="fa-solid fa-suitcase-rolling" aria-hidden="true"></i>
+                                Browse Packages
+                            </a>
+                        </div>
+                        <div class="card-body">
+                            <div id="saved-packages-container"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========== SECTION: ACTIVE BOOKINGS ========== -->
+                <section id="section-bookings" class="panel-section" aria-label="Booking requests">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h2 class="card-title">Active Booking Requests</h2>
+                                <p class="card-subtitle">Track pending and confirmed upcoming trips or request a cancellation.</p>
+                            </div>
+                            <button type="button" class="btn btn-primary btn-sm" data-open-booking-modal>
+                                <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                                New Booking Request
+                            </button>
+                        </div>
+                        <div id="active-bookings-container"></div>
+                    </div>
+                </section>
+
+                <!-- ========== SECTION: BOOKING HISTORY ========== -->
+                <section id="section-history" class="panel-section" aria-label="Booking history">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h2 class="card-title">Booking History</h2>
+                                <p class="card-subtitle">Completed, past, rejected, and cancelled bookings.</p>
+                            </div>
+                        </div>
+                        <div id="booking-history-container"></div>
+                    </div>
+                </section>
+
+                <!-- ========== SECTION: ENQUIRIES ========== -->
+                <section id="section-enquiries" class="panel-section" aria-label="Enquiry history">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h2 class="card-title">Enquiry History</h2>
+                                <p class="card-subtitle">Questions you submitted and replies from Travelove specialists.</p>
+                            </div>
+                            <button type="button" class="btn btn-primary btn-sm" data-open-enquiry-modal>
+                                <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                                New Enquiry
+                            </button>
+                        </div>
+                        <div class="card-body" id="enquiries-container"></div>
+                    </div>
+                </section>
+
+                <!-- ========== SECTION: SUPPORT ========== -->
+                <section id="section-support" class="panel-section" aria-label="Customer support">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h2 class="card-title">Customer Support</h2>
+                                <p class="card-subtitle">Need help with a trip, booking change, or custom itinerary? Reach out to our team.</p>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="grid-3">
+                                <div class="support-card">
+                                    <div class="support-card-icon">
+                                        <i class="fa-solid fa-headset" aria-hidden="true"></i>
+                                    </div>
+                                    <h3>Contact Support</h3>
+                                    <p>Submit an enquiry linked directly to your account and track our specialist's response in your dashboard.</p>
+                                    <button type="button" class="btn btn-primary btn-block" data-open-enquiry-modal>
+                                        <i class="fa-regular fa-paper-plane" aria-hidden="true"></i>
+                                        Submit Support Enquiry
+                                    </button>
+                                </div>
+
+                                <div class="support-card">
+                                    <div class="support-card-icon whatsapp">
+                                        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                                    </div>
+                                    <h3>WhatsApp Support</h3>
+                                    <p id="support-whatsapp-desc">Connect with Travelove quickly on WhatsApp for urgent trip questions.</p>
+                                    <a href="#" id="support-whatsapp-btn" class="btn btn-whatsapp btn-block" target="_blank" rel="noopener noreferrer">
+                                        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                                        Chat on WhatsApp
+                                    </a>
+                                </div>
+
+                                <div class="support-card">
+                                    <div class="support-card-icon">
+                                        <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                                    </div>
+                                    <h3>Email Support</h3>
+                                    <p id="support-email-desc">Send us an email directly for detailed itinerary requests or documentation.</p>
+                                    <a href="#" id="support-email-btn" class="btn btn-outline btn-block">
+                                        <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                                        Email Support
+                                    </a>
+                                </div>
+                            </div>
+                            <p class="text-muted text-small mt-16" id="support-hours-note"></p>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: NEW BOOKING REQUEST ================= -->
+    <div id="booking-modal" class="modal-backdrop hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h2 id="booking-modal-title" class="modal-title">New Booking Request</h2>
+                <button type="button" class="modal-close" data-modal-close aria-label="Close modal">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <form id="booking-form" novalidate>
+                <div class="modal-body">
+                    <div id="booking-form-alert" class="hidden" aria-live="polite"></div>
+
+                    <div class="form-group">
+                        <label for="booking-package" class="form-label">Select Package (Optional)</label>
+                        <select id="booking-package" class="form-select">
+                            <option value="">Custom Destination Trip</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="booking-destination" class="form-label">Destination <span class="required">*</span></label>
+                        <input type="text" id="booking-destination" class="form-input" placeholder="e.g. Maldives, Bali, Switzerland" required>
+                        <span id="booking-destination-error" class="field-error" role="alert"></span>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="booking-start" class="form-label">Travel Start Date <span class="required">*</span></label>
+                            <input type="date" id="booking-start" class="form-input" required>
+                            <span id="booking-start-error" class="field-error" role="alert"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="booking-end" class="form-label">Travel End Date <span class="required">*</span></label>
+                            <input type="date" id="booking-end" class="form-input" required>
+                            <span id="booking-end-error" class="field-error" role="alert"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group mt-16">
+                        <label for="booking-travellers" class="form-label">Number of Travellers <span class="required">*</span></label>
+                        <input type="number" id="booking-travellers" class="form-input" min="1" max="50" value="2" required>
+                        <span class="field-hint" id="booking-estimate-hint"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="booking-notes" class="form-label">Special Requests (Optional)</label>
+                        <textarea id="booking-notes" class="form-textarea" placeholder="Hotel preferences, dietary requirements, flight assistance..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" data-modal-close>Cancel</button>
+                    <button type="submit" id="booking-submit-btn" class="btn btn-primary">
+                        <span>Submit Request</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: BOOKING DETAILS ================= -->
+    <div id="booking-detail-modal" class="modal-backdrop hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="booking-detail-title">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h2 id="booking-detail-title" class="modal-title">Booking Details</h2>
+                <button type="button" class="modal-close" data-modal-close aria-label="Close modal">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="booking-detail-body"></div>
+            <div class="modal-footer" id="booking-detail-footer">
+                <button type="button" class="btn btn-outline" data-modal-close>Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: REQUEST CANCELLATION ================= -->
+    <div id="cancel-booking-modal" class="modal-backdrop hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="cancel-booking-title">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h2 id="cancel-booking-title" class="modal-title">Request Cancellation</h2>
+                <button type="button" class="modal-close" data-modal-close aria-label="Close modal">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <form id="cancel-booking-form" novalidate>
+                <div class="modal-body">
+                    <div id="cancel-booking-alert" class="hidden" aria-live="polite"></div>
+                    <p id="cancel-booking-description" class="text-muted text-small mb-16"></p>
+                    <div class="form-group">
+                        <label for="cancel-reason" class="form-label">Reason for Cancellation (Optional)</label>
+                        <textarea id="cancel-reason" class="form-textarea" placeholder="Let us know why you need to cancel..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" data-modal-close>Keep Booking</button>
+                    <button type="submit" id="confirm-cancel-btn" class="btn btn-danger">
+                        <span>Confirm Request</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: NEW ENQUIRY ================= -->
+    <div id="enquiry-modal" class="modal-backdrop hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="enquiry-modal-title">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h2 id="enquiry-modal-title" class="modal-title">Submit Enquiry</h2>
+                <button type="button" class="modal-close" data-modal-close aria-label="Close modal">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <form id="enquiry-form" novalidate>
+                <div class="modal-body">
+                    <div id="enquiry-form-alert" class="hidden" aria-live="polite"></div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="enquiry-destination" class="form-label">Destination (Optional)</label>
+                            <input type="text" id="enquiry-destination" class="form-input" placeholder="e.g. Bali">
+                        </div>
+                        <div class="form-group">
+                            <label for="enquiry-package" class="form-label">Package (Optional)</label>
+                            <select id="enquiry-package" class="form-select">
+                                <option value="">None / General</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group mt-16">
+                        <label for="enquiry-subject" class="form-label">Subject <span class="required">*</span></label>
+                        <input type="text" id="enquiry-subject" class="form-input" placeholder="e.g. Custom honeymoon itinerary" required>
+                        <span id="enquiry-subject-error" class="field-error" role="alert"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="enquiry-message" class="form-label">Message <span class="required">*</span></label>
+                        <textarea id="enquiry-message" class="form-textarea" placeholder="Tell us about your travel dates, questions, or preferences..." required></textarea>
+                        <span id="enquiry-message-error" class="field-error" role="alert"></span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" data-modal-close>Cancel</button>
+                    <button type="submit" id="enquiry-submit-btn" class="btn btn-primary">
+                        <span>Send Enquiry</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="js/dashboard.js"></script>
+</body>
+
+</html>
